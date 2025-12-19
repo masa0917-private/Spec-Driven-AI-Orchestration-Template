@@ -125,6 +125,38 @@ class ExternalToolClient:
 
 ---
 
+---
+
+## 4.5 推奨タスク分割（標準化向け）
+
+統合作業を標準化しやすくするため、実装前に `docs/templates/task-breakdown-guide.md` の「標準タスクカード」と「外部ツール連携の分割パターン」に沿ってタスクを切る。
+
+**最小セット（MVP）例（カード形式）**
+- ID: T1
+  タイトル: 連携要件の確定
+  優先度: P0
+  依存: -
+  成果物: docs/spec/integration-requirements.md
+  Done: 目的/非目的/入力/出力/受け入れ条件が埋まっている
+  検証コマンド: -
+
+- ID: T2
+  タイトル: 設定テンプレ追加
+  優先度: P0
+  依存: T1
+  成果物: config/external-tools.yaml, .env.example
+  Done: 変数名が確定し、設定手順が文書化されている
+  検証コマンド: -
+
+- ID: T3
+  タイトル: 接続確認の実装
+  優先度: P1
+  依存: T2
+  成果物: integrations/<tool-name>/client.py
+  Done: 正常系で疎通が成立し、失敗時に理由が分かるエラーになる
+  検証コマンド: -
+
+
 ## 5. 検証手順
 
 ### 5.1 接続テスト

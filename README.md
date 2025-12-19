@@ -29,6 +29,11 @@
 
 ## クイックスタート
 
+補助資料:
+- タスク分割: `docs/templates/task-breakdown-guide.md`
+- タスク開始/継続: `docs/templates/task-start-template.md`, `docs/templates/task-continue-template.md`
+
+
 ### 1. 取得
 ```bash
 git clone http://zjp-cms-git03.zuiko.co.jp:3000/Kitaoka/spec-driven-ai-orchestration-template.git
