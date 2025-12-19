@@ -125,3 +125,10 @@ cd spec-driven-ai-orchestration-template
 
 このガイドには、統合パターン（スタンドアロンサーバー / ライブラリ / Docker Compose / SaaS）、セキュリティ考慮事項、実装チェックリストが含まれています。
 
+
+---
+
+## 外部ツール連携
+外部API・サービスを統合する場合は、以下のガイドを参照してください：
+- [外部ツール連携ガイド](docs/guides/external-tools-integration.md)
+
