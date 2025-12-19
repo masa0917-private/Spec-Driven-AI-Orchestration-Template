@@ -165,20 +165,15 @@
 
 ## 使用例
 
-### 例1: MCP設計書の調査
 
 ```markdown
-## タスク: MCP設計書の調査
 
 ### 目的
-既存のMCP設計書を調査し、現在の実装状況との差分を把握する。
 
 ### 入力
-- 参照ファイル: docs/mcp_plan.md
 - 前提条件: なし
 
 ### 出力
-- 出力先: docs/analysis/mcp-plan-review-20251211.md
 - 形式: Markdown
 
 ### 完了条件

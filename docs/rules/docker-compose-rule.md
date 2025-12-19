@@ -1,4 +1,3 @@
-# Docker / Docker Compose RULE（MCP プロジェクト用）
 
 ## 1. バージョンと前提
 
@@ -21,7 +20,6 @@ docker compose version
 
 ### 2.1 ファイル配置
 
-- MCP プロジェクト内の Compose ファイルは以下に置く：
   - 共通: `infra/compose.yml`
   - 将来サービス追加時: `infra/compose.<サービス名>.yml`（この場合も `compose.yml` をベース名とする）
 
@@ -45,7 +43,6 @@ docker compose version
 - **Dockerコンテナ内**: `192.168.*.0/24`
 - **社内ネットワーク**: Class B (`172.16.0.0/12` 範囲)
 
-**MCPプロジェクトでの割り当て:**
 - `infra/compose.yml`: `192.168.100.0/24`
 - 将来のサービス追加時: `192.168.101.0/24`, `192.168.102.0/24` ... と順次割り当て
 
@@ -57,11 +54,7 @@ docker compose version
 
 ## 3. 本プロジェクト固有ルール
 
-### 3.1 MCP/C2C 関連サービス
 
-- MCP サーバー（Python）のサービス名は `doc-search-py` とする。
-- 将来追加される MCP サーバーは、役割が分かる service 名をつける。
-  - 例: `zc-knowledge-py`, `zc-knowledge-node`, `plc-spec-mcp`
 
 ### 3.2 共通ポリシー
 
@@ -99,6 +92,4 @@ docker compose version
 
 | サービス | ネットワーク名 | Subnet | Gateway | 用途 |
 |---------|--------------|--------|---------|------|
-| doc-search-py | mcp-network | 192.168.100.0/24 | 192.168.100.1 | MCP Python サーバー |
-| (予約) | zc-knowledge-network | 192.168.101.0/24 | 192.168.101.1 | zc-knowledge MCP |
 | (予約) | plc-network | 192.168.102.0/24 | 192.168.102.1 | PLC関連サービス |

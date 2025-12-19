@@ -166,20 +166,17 @@ Handoff（別エージェント/別チャットへ移る）直前に、次のブ
 ### 例2: 実装タスクの再開
 
 ```markdown
-## 再開タスク: MCPサーバー実装
 
 ### 状況
 前回のチャットがコンテキスト上限に到達したため、新しいチャットで再開します。
 
 ### 前回の最終出力
-- ファイル: server/mcp-server/src/handlers.py
 - 状態: 途中（search_knowledge関数まで実装済み）
 
 ### 今回の目標
 残りの関数（add_knowledge, update_knowledge）を実装する
 
 ### 出力
-- 出力先: server/mcp-server/src/handlers.py（追記）
 - 形式: Python
 
 ### 注意

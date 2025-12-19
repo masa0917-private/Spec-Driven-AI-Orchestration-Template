@@ -2,7 +2,6 @@
 
 ## 1. 前提とバージョン
 
-- 本プロジェクトでは、LLM プロンプトや MCP ツール I/O スキーマを表現する際に **TOON** を選択肢として採用する。
 - TOON は「JSON データモデルを保ったまま、LLM 向けにトークン効率と構造理解を最適化したフォーマット」である。:contentReference[oaicite:13]{index=13}
 - 2025-11 時点では **TOON Spec v3.0.0** を基準とする。:contentReference[oaicite:14]{index=14}
 - TOON 文書は UTF-8 エンコードで、拡張子は `.toon`、MIME type は `text/toon` とする。:contentReference[oaicite:15]{index=15}
@@ -17,7 +16,6 @@
   - 何度も再利用される
   - トークン数削減のメリットが大きい
   - 構造が複雑で、JSON よりも TOON の方がモデルに読みやすい
-- MCP ツールの入出力仕様を LLM に説明するための **スキーマ表現**：
   - 例: `c2c-orchestrator` が扱う SemanticHandle の構造
   - 例: PLC ロギング設定、ネットワーク構成テンプレートの構造
 
@@ -31,7 +29,6 @@
 
 ---
 
-## 3. TOON 記述ルール（MCP/C2C プロジェクト専用）
 
 ### 3.1 命名・構造
 
@@ -62,11 +59,8 @@
 
 ---
 
-## 4. MCP / C2C 設計への統合方針
 
 - `c2c-orchestrator` 内で扱う **SemanticHandle** や **C2C セッション要求** は、将来的に TOON で記述したスキーマを持つことを目標とする。
-- MCP サーバー（FastMCP や Node MCP SDK）側でツールの入出力を説明する際も、必要に応じて TOON 形式の例を提示する。
-- ただし、MCP プロトコル自体は JSON ベースであるため：
   - プロトコルや API の wire-format は JSON を正とし、
   - TOON は「LLM に対する説明・プロンプト用の表現」として使用する。
 
@@ -77,5 +71,4 @@
 - TOON 仕様の新バージョンが出た場合：
   1. `toon-format/spec` リポジトリの Release ノートと SPEC を確認する。:contentReference[oaicite:17]{index=17}
   2. 互換性に影響する変更がある場合、この RULE を更新する。
-  3. MCP / C2C 設計に影響がある場合、`docs/c2c_mcp_design.md` も同時に更新する。
 

@@ -15,7 +15,6 @@
       "source.organizeImports": "explicit"
     }
   },
-  // TypeScript/Node設定（将来のNode版MCP用）
   "[typescript]": {
     "editor.formatOnSave": true,
     "editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -27,7 +26,6 @@
   "git.autofetch": true,
   "git.confirmSync": false,
   // Claude Code設定
-  "claude.mcpConfigPath": "${workspaceFolder}/.mcp.json",
   // Copilot設定
   "github.copilot.enable": {
     "*": true,
@@ -37,10 +35,6 @@
   },
   // Copilot chat: instruction files (.github/copilot-instructions.md, *.instructions.md)
   "github.copilot.chat.codeGeneration.useInstructionFiles": true,
-  // Copilot Chat Agent Mode: MCP server definitions
-  // NOTE: VS Code / Copilot のMCP対応状況により、設定キー名が変わる可能性があります。
-  // その場合でも .mcp.json と scripts/smoke_test_mcp_stdio.py で疎通は検証可能です。
-  "github.copilot.chat.agent.mcp.servers": {
     "doc-search": {
       "command": "${workspaceFolder}/.venv-doc-search/bin/python",
       "args": [

@@ -189,7 +189,6 @@ docs/handover/{task-name}-checkpoint-{n}.md
 
 例:
 - project-analysis-checkpoint-1.md
-- mcp-impl-checkpoint-2.md
 - docker-setup-checkpoint-1.md
 ```
 
@@ -200,7 +199,6 @@ docs/handover/{task-name}-complete-{YYYYMMDD}.md
 
 例:
 - project-analysis-complete-20251211.md
-- mcp-impl-complete-20251211.md
 ```
 
 ### クイックメモ

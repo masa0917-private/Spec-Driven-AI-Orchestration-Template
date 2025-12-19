@@ -27,12 +27,10 @@
 - API仕様書の生成
 - コード全体レビュー・リファクタリング
 - ドキュメント生成
-- MCP経由のナレッジ検索・活用
 
 **特徴:**
 - 長文コンテキスト理解
 - 複数ファイル横断分析
-- MCP経由で knowledge-hub 参照可能
 - 高精度な推論・設計判断
 
 **コスト:** 従量課金（API利用時）
@@ -66,13 +64,11 @@
 **主な用途:**
 - Plan→Review→Run型の自律エージェント
 - 複数ファイルにまたがる実装タスク
-- MCP統合による外部ツール連携
 - ターミナル操作の自動化
 
 **特徴:**
 - VS Code拡張機能（OSS）
 - 任意のモデル選択可能（Claude, GPT, Gemini, ローカルLLM）
-- MCP完全対応
 - ファイル操作・ターミナル実行の許可制御
 - GitHubに依存しないローカルファースト設計
 
@@ -97,7 +93,6 @@
 **特徴:**
 - CLIエージェント（OSS、Apache-2.0）
 - Gemini 2.5 Pro（1Mトークンコンテキスト）
-- MCP完全対応（FastMCP統合）
 - 無料枠: 60 req/分、1,000 req/日
 
 **コスト:** 無料（無料枠内）
@@ -107,13 +102,10 @@
 npm install -g @google/gemini-cli@latest
 ```
 
-**MCP設定（~/.gemini/settings.json）:**
 ```json
 {
-  "mcpServers": {
     "zc-knowledge": {
       "command": "python",
-      "args": ["C:\\ZC-AI\\mcp-servers\\zc-knowledge\\server.py"]
     }
   }
 }
@@ -169,7 +161,6 @@ GitHub Copilot Pro契約を維持しつつ、OSSツールを積極的に活用�
 │  │ GitHub Copilot  │    │        Cline (OSS)              │ │
 │  │     Pro         │    │   自律型エージェント            │ │
 │  │ ・コード補完    │    │ ・Plan/Act/Review               │ │
-│  │ ・Copilot Chat  │    │ ・MCP統合                       │ │
 │  │ ・インライン    │    │ ・複雑タスク自動化              │ │
 │  │   サジェスト    │    │ ・モデル選択自由                │ │
 │  └─────────────────┘    └─────────────────────────────────┘ │
@@ -178,7 +169,6 @@ GitHub Copilot Pro契約を維持しつつ、OSSツールを積極的に活用�
 │  │  Claude Code    │    │      Gemini CLI (OSS)           │ │
 │  │   司令塔        │    │   ターミナルエージェント        │ │
 │  │ ・仕様→設計    │    │ ・CLIベース操作                 │ │
-│  │ ・MCP統合       │    │ ・MCP統合                       │ │
 │  └─────────────────┘    └─────────────────────────────────┘ │
 ├─────────────────────────────────────────────────────────────┤
 │                    Gitea ローカルリポジトリ                 │
@@ -193,7 +183,6 @@ GitHub Copilot Pro契約を維持しつつ、OSSツールを積極的に活用�
 | メンテナンス | 直近6ヶ月以内に更新があること |
 | コミュニティ | GitHub Stars 1,000以上を目安 |
 | ドキュメント | 英語または日本語のドキュメントが整備されていること |
-| MCP対応 | MCP対応または統合可能であること |
 
 ### 2-5. 推奨OSSツール一覧
 
@@ -201,7 +190,6 @@ GitHub Copilot Pro契約を維持しつつ、OSSツールを積極的に活用�
 |---------|--------|-----------|------|
 | 自律エージェント | Cline | Apache-2.0 | 複雑タスク自動化 |
 | CLIエージェント | Gemini CLI | Apache-2.0 | ターミナルAI操作 |
-| MCP実装 | FastMCP | MIT | Python MCPサーバー |
 | コード補完 | Continue | Apache-2.0 | カスタムAI構築（代替） |
 | セルフホスト | Tabby | Apache-2.0 | オンプレミス補完（将来） |
 | ローカルLLM | Ollama | MIT | ローカルモデル実行（将来） |
@@ -215,17 +203,13 @@ GitHub Copilot Pro契約を維持しつつ、OSSツールを積極的に活用�
 | タスク | 主担当 | 副担当 | 理由 |
 |--------|--------|--------|------|
 | **日常のコード補完** | Copilot Pro | - | 契約済み、高速、安定 |
-| **複雑な実装タスク** | Cline | Claude Code | 自律実行、MCP統合 |
 | **複数ファイル横断レビュー** | Claude Code | Cline | 長文コンテキスト |
 | **仕様・設計書作成** | Claude Code | - | 構造化出力、高精度 |
 | **ドキュメント生成** | Claude Code | Copilot | テンプレート活用 |
 | **日本語ドキュメント校正** | ChatGPT | Claude Code | 自然な日本語 |
-| **外部API連携実装** | Cline | Gemini CLI | MCP対応 |
 | **ターミナル操作自動化** | Gemini CLI | Cline | CLIネイティブ |
-| **技術選定・比較** | Claude Code + MCP | - | knowledge-hub検索 |
 | **テストコード生成** | Copilot Pro | Cline | エディタ統合 |
 | **デバッグ支援** | Copilot Pro | Claude Code | リアルタイム |
-| **RULE準拠確認** | Claude Code + MCP | Cline | get_rule参照 |
 
 ### 3-2. 状況別選択ガイド
 
@@ -235,16 +219,12 @@ GitHub Copilot Pro契約を維持しつつ、OSSツールを積極的に活用�
 | 日常的な実装（単一ファイル） | Copilot Pro | エディタ内で完結、高速 |
 | 日常的な実装（複数ファイル） | Cline | 自律的なファイル操作 |
 | 複雑なリファクタリング | Claude Code | 複数ファイル横断分析 |
-| 外部ライブラリ調査 | Cline + MCP | search_knowledge活用 |
 | シェルスクリプト作成 | Gemini CLI | CLIネイティブ |
 | CI/CD設定 | Cline | 自律的な設定生成 |
 | ドキュメント校正 | ChatGPT | 日本語の自然さ優先 |
-| 技術選定・比較 | Claude Code + MCP | knowledge-hub検索が有効 |
 | エラー調査 | Copilot Pro → Claude Code | 段階的エスカレーション |
 
-### 3-3. MCP統合時の選択
 
-| MCPツール | 推奨クライアント | 理由 |
 |-----------|-----------------|------|
 | search_knowledge | Claude Code, Cline | 検索結果の活用が得意 |
 | list_projects | Claude Code | プロジェクト概要把握 |
@@ -272,14 +252,12 @@ GitHub Copilot Pro契約を維持しつつ、OSSツールを積極的に活用�
 
 ```
 1. Requirements定義
-   担当: Claude Code + MCP(zc-knowledge)
    成果物: docs/requirements/{project}-requirements-v2.md
    
    ↓
 
 2. Architecture設計
    担当: Claude Code
-   参照: MCP search_knowledge("技術比較")
    成果物: docs/architecture/{project}-architecture.md
    
    ↓
@@ -293,7 +271,6 @@ GitHub Copilot Pro契約を維持しつつ、OSSツールを積極的に活用�
 
 4. バリデーション
    担当: Claude Code（コードレビュー）
-         Cline + MCP（RULE準拠確認）
          ChatGPT（ドキュメント校正）
    成果物: レビュー指摘事項、修正提案
    
@@ -380,17 +357,13 @@ GitHub Copilot Pro契約を維持しつつ、OSSツールを積極的に活用�
 ### 5-2. Cline へのコンテキスト提供【v2.0追加】
 
 **方法:**
-- MCP設定（cline_mcp_settings.json）
 - プロジェクトルートのREADME.md
 - .clinerules ファイル（プロジェクト固有ルール）
 
-**MCP設定例（cline_mcp_settings.json）:**
 ```json
 {
-  "mcpServers": {
     "zc-knowledge": {
       "command": "python",
-      "args": ["C:\\ZC-AI\\mcp-servers\\zc-knowledge\\server.py"]
     }
   }
 }
@@ -399,7 +372,6 @@ GitHub Copilot Pro契約を維持しつつ、OSSツールを積極的に活用�
 ### 5-3. Gemini CLI へのコンテキスト提供【v2.0追加】
 
 **方法:**
-- MCP設定（~/.gemini/settings.json）
 - カレントディレクトリのコンテキスト
 - 明示的なファイル指定
 
@@ -479,7 +451,6 @@ LLMは入力に含まれる固有名詞・製品名・社名・ベンダー名�
 **チェック項目:**
 1. .claudecontext が最新か
 2. docs/rules/ を読み込んでいるか
-3. MCP接続が有効か
 
 ### 8-2. Copilot が不適切な提案をする
 
@@ -490,12 +461,10 @@ LLMは入力に含まれる固有名詞・製品名・社名・ベンダー名�
 ### 8-3. Cline が期待通り動作しない【v2.0追加】
 
 **チェック項目:**
-1. MCP設定（cline_mcp_settings.json）が正しいか
 2. APIキーが設定されているか
 3. ファイル操作の許可設定
 
 **対応:**
-- Cline設定パネルでMCPサーバー接続確認
 - ログ出力でエラー内容確認
 
 ### 8-4. Gemini CLI が期待通り動作しない【v2.0追加】
@@ -503,7 +472,6 @@ LLMは入力に含まれる固有名詞・製品名・社名・ベンダー名�
 **チェック項目:**
 1. ~/.gemini/settings.json が正しいか
 2. GOOGLE_API_KEY が設定されているか
-3. MCP サーバーが起動可能か
 
 **対応:**
 ```bash
@@ -513,8 +481,6 @@ cat ~/.gemini/settings.json
 # API キー確認
 echo $GOOGLE_API_KEY
 
-# MCPサーバー手動起動テスト
-python C:\ZC-AI\mcp-servers\zc-knowledge\server.py
 ```
 
 ### 8-5. AIエージェント間で矛盾する提案
@@ -552,14 +518,12 @@ python C:\ZC-AI\mcp-servers\zc-knowledge\server.py
 | Cline | https://github.com/cline/cline |
 | Gemini CLI | https://github.com/google-gemini/gemini-cli |
 | Continue | https://continue.dev/ |
-| FastMCP | https://github.com/jlowin/fastmcp |
 | Ollama | https://ollama.ai/ |
 
 ### 9-2. 公式ドキュメント
 
 | ドキュメント | URL |
 |-------------|-----|
-| MCP公式仕様 | https://modelcontextprotocol.io |
 | GitHub Copilot | https://github.com/features/copilot |
 | VS Code Agent Mode | https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode |
 

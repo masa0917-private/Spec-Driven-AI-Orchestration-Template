@@ -56,7 +56,6 @@
 
 ### 実装タスク
 
-**元タスク:** 「MCPサーバーの実装」
 
 **分解後:**
 ```
@@ -231,7 +230,6 @@ docs/handover/{parent-task}-progress.md
 ### 例: 「AI開発ツール要約の引継ぎドキュメント作成」
 
 **元タスク:** 
-「AI_Development_Tools_Summary_2025_updated.mdを参照し、C:\Users\m-kitaoka\Documents\Project\mcpの構成と本プロジェクトの方針との比較が最重要課題と考えます。比較を行い、引継ぎドキュメントを作成してください。」
 
 **分解後:**
 
@@ -242,8 +240,6 @@ docs/handover/{parent-task}-progress.md
    - 完了条件: 主要項目が整理されている
 
 2. プロジェクト構成調査（1チャット）
-   - 入力: C:\Users\m-kitaoka\Documents\Project\mcp
-   - 出力: docs/analysis/mcp-project-structure.md
    - 完了条件: ディレクトリ構成と主要ファイルが一覧化
 
 3. 方針ドキュメント確認（1チャット）
